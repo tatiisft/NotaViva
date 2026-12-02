@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotaViva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>NotaViva</h1>
+    <p>Sistema de gerenciamento de artistas e serviços</p>
+
+    
+    <h2 id="titulo-form">Cadastrar artista</h2>
+
+    <form id="form-artista">
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" required>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" required>
+
+        <label for="telefone">Telefone:</label>
+        <input type="text" id="telefone" required>
+
+        <label for="biografia">Biografia:</label>
+        <textarea id="biografia"></textarea>
+
+        <button type="submit" id="btn-salvar">Cadastrar</button>
+        <button type="button" id="btn-cancelar" hidden>Cancelar edição</button>
+    </form>
+
+    <p id="mensagem"></p>
+
+    <h2>Artistas cadastrados</h2>
+
+    <label for="pesquisa-artista">Pesquisar artista:</label>
+    <input type="search" id="pesquisa-artista" placeholder="Digite o nome do artista...">
+
+    <p id="status">Carregando artistas...</p>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Telefone</th>
+                <th>Pontos</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="lista-artistas">
+        </tbody>
+    </table>
+
+    <hr>
+
+    <section id="secao-servicos">
+
+        <h2 id="titulo-form-servico">Cadastrar serviço</h2>
+
+        <form id="form-servico">
+
+            <label for="nome-servico">Nome:</label>
+            <input type="text" id="nome-servico" required>
+
+            <label for="artista-servico">Artista:</label>
+            <select id="artista-servico" required>
+                <option value="">Selecione um artista</option>
+            </select>
+
+            <label for="categoria-servico">Categoria:</label>
+            <input type="text" id="categoria-servico" required>
+
+            <label for="preco-servico">Preço (R$):</label>
+            <input type="number" id="preco-servico" min="0" step="0.01" required>
+
+            <label for="descricao-servico">Descrição:</label>
+            <textarea id="descricao-servico"></textarea>
+
+            <button type="submit" id="btn-salvar-servico">
+                Cadastrar serviço
+            </button>
+
+            <button type="button" id="btn-cancelar-servico" hidden>
+                Cancelar edição
+            </button>
+        </form>
+
+        <p id="mensagem-servico"></p>
+
+        <h2>Serviços cadastrados</h2>
+
+        <label for="pesquisa-servico">Pesquisar serviço:</label>
+        <input type="search" id="pesquisa-servico" placeholder="Digite o nome do serviço...">
+
+        <p id="status-servicos">Carregando serviços...</p>
+
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Serviço</th>
+                    <th>Artista</th>
+                    <th>Categoria</th>
+                    <th>Preço</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-servicos"></tbody>
+        </table>
+
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
