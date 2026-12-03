@@ -314,8 +314,6 @@ tbody tr:first-child td {
   }
 
   table {
-    display: block;
-    overflow-x: auto;
     white-space: nowrap;
   }
 }
@@ -324,3 +322,19 @@ tbody tr:first-child td {
   color: var(--bg);
   background: var(--green);
 }
+
+
+/* tabelas de rolagem */
+
+.tabela-rolagem {
+    max-height: 300px;
+    overflow: auto;
+    border-radius: 8px;
+}
+
+.tabela-rolagem thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
