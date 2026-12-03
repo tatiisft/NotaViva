@@ -263,7 +263,6 @@ table {
   border-spacing: 0;
   background: var(--card);
   border-radius: var(--radius);
-  overflow: hidden;
   box-shadow: var(--shadow);
   font-size: 0.9375rem;
 }
@@ -328,13 +327,15 @@ tbody tr:first-child td {
 
 .tabela-rolagem {
     max-height: 300px;
-    overflow: auto;
+    overflow-y: auto;
+    overflow-x: auto;
     border-radius: 8px;
 }
 
 .tabela-rolagem thead th {
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 10;
+  background-color: var(--blue);
 }
 
