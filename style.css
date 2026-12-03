@@ -1,0 +1,326 @@
+:root {
+  --bg: #faf5e6;
+  --card: #c4e8f5;
+  --green: #37613e;
+  --green-hover: #2b4d31;
+  --blue: #064a7d;
+  --blue-hover: #053a62;
+  --blue-light: #dcf3f7;
+  --text: #111111;
+  --text-soft: #3d3d3d;
+  --border: rgba(6, 74, 125, 0.18);
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 6px 16px rgba(6, 74, 125, 0.08);
+  --focus: 0 0 0 3px rgba(6, 74, 125, 0.25);
+  --font: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 24px 96px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1 {
+  margin: 0 0 6px;
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--green);
+}
+
+h1 + p {
+  margin: 0 0 40px;
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+h2 {
+  margin: 48px 0 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--blue);
+}
+
+hr {
+  height: 1px;
+  margin: 56px 0;
+  border: 0;
+  background: var(--border);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+label {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+form label:first-of-type {
+  margin-top: 0;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--blue-light);
+  border: 1px solid rgba(6, 74, 125, 0.28);
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+select {
+  appearance: none;
+  padding-right: 36px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--blue) 50%),
+    linear-gradient(135deg, var(--blue) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 52%,
+    calc(100% - 13px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(17, 17, 17, 0.45);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: rgba(6, 74, 125, 0.45);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--blue);
+  box-shadow: var(--focus);
+}
+
+label[for="pesquisa-artista"],
+label[for="pesquisa-servico"] {
+  display: block;
+  margin: 24px 0 6px;
+}
+
+input[type="search"] {
+  display: block;
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
+button {
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+button[type="submit"] {
+  align-self: flex-start;
+  margin-top: 14px;
+  color: var(--bg);
+  background: var(--green);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+button[type="submit"]:hover {
+  background: var(--green-hover);
+}
+
+button[type="button"] {
+  align-self: flex-start;
+  margin-top: 8px;
+  color: var(--blue);
+  background: transparent;
+  border-color: var(--blue);
+}
+
+button[type="button"]:hover {
+  color: var(--bg);
+  background: var(--blue);
+}
+
+td button {
+  margin: 0 6px 0 0;
+  padding: 5px 12px;
+  font-size: 0.8125rem;
+}
+
+td button:first-child {
+  color: var(--green);
+  background: transparent;
+  border-color: var(--green);
+}
+
+td button:first-child:hover {
+  color: var(--bg);
+  background: var(--green);
+}
+
+td button:last-child {
+  color: var(--bg);
+  background: var(--blue);
+}
+
+td button:last-child:hover {
+  background: var(--blue-light);
+}
+
+#status,
+#status-servicos {
+  margin: 0 0 12px;
+  font-size: 0.875rem;
+  color: var(--text-soft);
+}
+
+#mensagem,
+#mensagem-servico {
+  margin: 0;
+}
+
+#mensagem:not(:empty),
+#mensagem-servico:not(:empty) {
+  margin: 16px 0 0;
+  padding: 10px 14px;
+  font-weight: 500;
+  color: var(--green);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius-sm);
+}
+
+table {
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  font-size: 0.9375rem;
+}
+
+thead th {
+  padding: 12px 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bg);
+  background: var(--blue);
+  border: 0;
+}
+
+tbody td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border: 0;
+  border-top: 1px solid var(--border);
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover td {
+  background: rgba(55, 97, 62, 0.08);
+}
+
+tbody tr:first-child td {
+  border-top: 0;
+}
+
+#secao-servicos {
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 32px 16px 64px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  form {
+    padding: 18px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+::selection {
+  color: var(--bg);
+  background: var(--green);
+}
